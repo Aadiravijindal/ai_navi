@@ -1,6 +1,14 @@
-# AI Navigation Co-Pilot (MVP)
+# AI Customer-Care & Navigation Assistant (MVP)
 
-A small embeddable widget (a circular button, bottom-right) that any website can install. A user speaks or types a goal in any language — *"where are my yearly audits"* — and the AI reads the page's structure, highlights the correct element, and speaks the instruction in the same language, one step at a time, across multiple pages, until the goal is reached.
+A small embeddable widget (a circular button, bottom-right) that any website can install. It's a **continuous conversational assistant**: the user speaks or types in **any language**, and the AI detects that language automatically and replies — by voice and text — in the same language.
+
+It does three things in one ongoing conversation:
+
+1. **Guides navigation** — when the next step is a click, it highlights the right element and speaks the instruction, one step at a time, across pages.
+2. **Answers questions** — company/FAQ questions (hours, services, policies) from a per-site knowledge base.
+3. **Hands off to a human** — when it can't help or you ask for a person, it shows **Call** and **Email** buttons for customer care.
+
+You can change your mind mid-conversation ("ok found it, now I want X") and it follows along. Turn on the mic for **continuous listening** — it keeps hearing you turn after turn; say **"stop"** (in any language) to stop listening.
 
 **It never clicks anything itself. The human always clicks.**
 
@@ -9,20 +17,26 @@ A small embeddable widget (a circular button, bottom-right) that any website can
 ## How it works
 
 ```
-User opens widget → speaks/types a goal
+User opens the chat → speaks/types anything, in any language
         ↓
 Widget captures a SANITIZED snapshot of the page's interactive elements
         ↓
-POST /api/guide  { goal, language, pageSnapshot, conversationHistory }
+POST /api/guide  { message, pageSnapshot, conversationHistory }
         ↓
-Backend calls Claude → { targetElementId, spokenInstruction, isGoalComplete }
+Backend picks the site's company knowledge + calls Claude →
+   { reply, detectedLanguage, targetElementId, isGoalComplete, escalate, supportContact }
         ↓
-Widget highlights that element + speaks the instruction (TTS)
+Widget shows + speaks the reply (in the detected language). If a click is needed
+it highlights the element and waits; if escalating, it shows Call/Email buttons.
         ↓
-User clicks it → loop repeats on the next page → until goal complete
+User clicks / keeps chatting → conversation continues across pages
 ```
 
 No vision / screenshots. DOM/accessibility-tree extraction only — faster, cheaper, and far easier to guarantee is privacy-safe, because we control exactly what leaves the page.
+
+### Language & voice notes
+- **Text** input auto-detects language immediately. **Spoken** language: browsers' Web Speech API needs a language hint up front, so voice starts in your browser's language and switches to the detected language after your first message (best possible without a paid cloud speech service).
+- Voice (mic + spoken replies) works best in **Chrome** and needs microphone permission. Typing works everywhere.
 
 ---
 
@@ -31,10 +45,11 @@ No vision / screenshots. DOM/accessibility-tree extraction only — faster, chea
 ```
 server/
   index.js               Express server + POST /api/guide (+ serves demos & widget)
-  prompt.js              System prompt + structured-output schema
+  prompt.js              Conversational system prompt + message builder
+  companies.js           Per-site knowledge base + support contacts
 widget/
   extractSafeSnapshot.js THE privacy boundary — the only code that reads the page
-  widget.js              Floating bubble, mic/text, TTS, highlight, click-wait loop
+  widget.js              Chat UI, continuous voice, TTS, highlight, human handoff
 tests/
   extractSafeSnapshot.test.js   Audit tests proving no data leaks
 demos/
@@ -59,22 +74,20 @@ export ANTHROPIC_API_KEY=sk-ant-...
 npm start
 ```
 
-Open <http://localhost:3000> and pick a demo. Click the 🧭 bubble (bottom-right), type or speak a goal, and press **Guide me**.
+Open <http://localhost:3000> and pick a demo. Click the 🧭 bubble (bottom-right), then either type a message or tap the 🎤 mic and talk.
 
-Suggested goals:
+Things to try:
 
-| Demo | Layout | Try |
-|------|--------|-----|
-| Meridian Bank | top nav | "where are my yearly audits" |
-| CivicHub | sidebar | "how do I file my taxes" |
-| WellPortal | tabs | "show me my test results" |
-| HomeGuard | cards | "find my payment history" |
+| Demo | Layout | Navigation | A question it can answer |
+|------|--------|-----------|--------------------------|
+| Meridian Bank | top nav | "where are my yearly audits" | "what are your support hours?" |
+| CivicHub | sidebar | "how do I file my taxes" | "how long do records requests take?" |
+| WellPortal | tabs | "show me my test results" | "how do I book an appointment?" |
+| HomeGuard | cards | "find my payment history" | "what does my policy cover?" |
 
-The demos deliberately bury the target 2–4 clicks deep and use ambiguous labels (e.g. "Lab Reports" for test results, "Billing & Payments" for payment history) to stress-test the semantic matching.
+Try mid-conversation changes ("ok found it — now show me billing"), other languages ("dónde están mis auditorías anuales", Hindi, etc.), and asking for a human ("I want to talk to someone") to see the Call/Email handoff.
 
-Add `?debug=1` to any URL (or click **Debug** in the panel) to see each step's reasoning.
-
-Try it in two languages to confirm translation + TTS both ways — e.g. English then Spanish (`"dónde están mis auditorías anuales"`) or Hindi.
+The demos deliberately bury targets 2–4 clicks deep behind ambiguous labels ("Lab Reports" for test results, "Billing & Payments" for payment history) to stress-test semantic matching. Add `?debug=1` to any URL to see the model's reasoning under each reply.
 
 ---
 
@@ -121,10 +134,9 @@ The extraction function is a single, isolated, well-commented module so it is ea
 Request:
 ```json
 {
-  "goal": "where are my yearly audits",
-  "language": "en",
+  "message": "where are my yearly audits",
   "pageSnapshot": {
-    "url": "/dashboard",
+    "url": "/meridian-bank/dashboard.html",
     "title": "Meridian Bank - Dashboard",
     "elements": [
       { "id": "el_1", "tag": "a", "role": "link", "text": "Statements", "selectorHint": "#nav-statements" }
@@ -134,17 +146,26 @@ Request:
 }
 ```
 
+`message` may be empty on an auto-continue turn (right after the user navigates to a new page). The backend picks the company knowledge base from `pageSnapshot.url`.
+
 Response:
 ```json
 {
+  "reply": "Tap 'Statements' at the top, then I'll show you the next step.",
+  "detectedLanguage": "en-US",
   "targetElementId": "el_1",
-  "spokenInstruction": "Click 'Statements' at the top of the page.",
   "isGoalComplete": false,
-  "reasoning": "Yearly audits are typically filed under Statements."
+  "escalate": false,
+  "supportContact": null,
+  "reasoning": "Yearly audits live under Statements."
 }
 ```
 
-When the goal is reached, `targetElementId` is `null` and `isGoalComplete` is `true`.
+- `reply` is shown in chat **and** spoken aloud, in `detectedLanguage`.
+- `targetElementId` is set only when a click is the next step (validated against the snapshot), else `null`.
+- When handing off to a human, `escalate` is `true` and `supportContact` carries the company's `{ name, phone, email }` for the Call/Email buttons.
+
+Per-site company knowledge (name, support contacts, FAQ) lives in `server/companies.js`, keyed by URL path prefix.
 
 ---
 
