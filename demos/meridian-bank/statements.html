@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Meridian Bank — Statements</title>
+  <link rel="stylesheet" href="/assets/demo.css" />
+</head>
+<body class="layout-topnav">
+  <div class="topbar">
+    <span class="brand">🏦 Meridian Bank</span>
+    <nav>
+      <a href="/meridian-bank/dashboard.html">Overview</a>
+      <a href="/meridian-bank/statements.html">Statements</a>
+      <a href="/meridian-bank/transfer.html">Transfer Money</a>
+      <a href="/meridian-bank/settings.html">Settings</a>
+    </nav>
+  </div>
+  <div class="content">
+    <h1>Statements &amp; Documents</h1>
+    <p class="muted">Choose a document category.</p>
+    <div class="card">
+      <h3><a href="/meridian-bank/statements-monthly.html">Monthly Statements</a></h3>
+      <p class="muted">Your month-by-month account statements.</p>
+    </div>
+    <div class="card">
+      <h3><a href="/meridian-bank/tax-documents.html">Tax Documents</a></h3>
+      <p class="muted">1099-INT and other year-end tax forms.</p>
+    </div>
+    <div class="card">
+      <h3><a href="/meridian-bank/audits.html">Annual Audits</a></h3>
+      <p class="muted">Your yearly account audit reports.</p>
+    </div>
+  </div>
+
+  <script src="/widget/extractSafeSnapshot.js"></script>
+  <script src="/widget/widget.js" data-endpoint="/api/guide"></script>
+</body>
+</html>

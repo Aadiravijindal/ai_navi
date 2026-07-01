@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>WellPortal — Billing</title>
+  <link rel="stylesheet" href="/assets/demo.css" />
+</head>
+<body class="layout-tabs">
+  <div class="tabhead"><span class="brand">🩺 WellPortal</span></div>
+  <div class="tabbar">
+    <a href="/wellportal/dashboard.html">Dashboard</a>
+    <a href="/wellportal/appointments.html">Appointments</a>
+    <a href="/wellportal/results.html">Lab Reports</a>
+    <a href="/wellportal/billing.html" aria-current="page">Billing</a>
+    <a href="/wellportal/login.html">Sign in</a>
+  </div>
+  <div class="content">
+    <h1>Billing &amp; Statements</h1>
+    <div class="card">
+      <table>
+        <thead><tr><th>Date</th><th>Description</th><th>Amount</th><th>Status</th></tr></thead>
+        <tbody>
+          <tr><td>May 28</td><td>Lab work</td><td>$45.00</td><td>Due</td></tr>
+          <tr><td>Mar 3</td><td>Office visit</td><td>$20.00</td><td>Paid</td></tr>
+        </tbody>
+      </table>
+      <p><button class="btn" type="button">Pay balance</button></p>
+    </div>
+  </div>
+
+  <script src="/widget/extractSafeSnapshot.js"></script>
+  <script src="/widget/widget.js" data-endpoint="/api/guide"></script>
+</body>
+</html>

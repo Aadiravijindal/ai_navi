@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CivicHub — Filing Center</title>
+  <link rel="stylesheet" href="/assets/demo.css" />
+</head>
+<body class="layout-sidebar">
+  <aside class="sidebar">
+    <span class="brand">🏛️ CivicHub</span>
+    <nav>
+      <a href="/civichub/index.html">Home</a>
+      <a href="/civichub/filing.html">Filing Center</a>
+      <a href="/civichub/records.html">Records Request</a>
+      <a href="/civichub/applications.html">My Applications</a>
+      <a href="/civichub/login.html">Sign in</a>
+    </nav>
+  </aside>
+  <main class="sidebar-main">
+    <div class="content">
+      <h1>Filing Center</h1>
+      <p class="muted">Select the type of filing you'd like to complete.</p>
+      <div class="card">
+        <h3><a href="/civichub/tax-individual.html">Individual Income Tax</a></h3>
+        <p class="muted">File your personal annual income tax return.</p>
+      </div>
+      <div class="card">
+        <h3><a href="/civichub/filing.html">Business Tax</a></h3>
+        <p class="muted">Corporate and small-business tax filings.</p>
+      </div>
+      <div class="card">
+        <h3><a href="/civichub/filing.html">Property Tax</a></h3>
+        <p class="muted">Assessments and property tax payments.</p>
+      </div>
+    </div>
+  </main>
+
+  <script src="/widget/extractSafeSnapshot.js"></script>
+  <script src="/widget/widget.js" data-endpoint="/api/guide"></script>
+</body>
+</html>

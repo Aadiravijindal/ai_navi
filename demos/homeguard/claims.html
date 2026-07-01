@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>HomeGuard Insurance — Claims</title>
+  <link rel="stylesheet" href="/assets/demo.css" />
+</head>
+<body class="layout-cards">
+  <div class="hero">
+    <span class="brand">🛡️ HomeGuard Insurance</span>
+    <p><a href="/homeguard/dashboard.html" style="color:#fff">← Back to dashboard</a></p>
+  </div>
+  <div class="content">
+    <h1>Claims</h1>
+    <div class="card">
+      <h3>File a new claim</h3>
+      <p class="muted">Start a claim for property damage, theft, or liability.</p>
+      <button class="btn" type="button">Start a claim</button>
+    </div>
+    <div class="card">
+      <h3>Existing claims</h3>
+      <table>
+        <thead><tr><th>Claim</th><th>Type</th><th>Status</th></tr></thead>
+        <tbody>
+          <tr><td>CLM-2291</td><td>Water damage</td><td>In review</td></tr>
+          <tr><td>CLM-1980</td><td>Theft</td><td>Closed</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <script src="/widget/extractSafeSnapshot.js"></script>
+  <script src="/widget/widget.js" data-endpoint="/api/guide"></script>
+</body>
+</html>

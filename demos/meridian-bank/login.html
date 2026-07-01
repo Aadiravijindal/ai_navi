@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Meridian Bank — Sign in</title>
+  <link rel="stylesheet" href="/assets/demo.css" />
+</head>
+<body class="layout-topnav">
+  <div class="topbar"><span class="brand">🏦 Meridian Bank</span></div>
+  <div class="content">
+    <div class="login-wrap">
+      <div class="notice">Demo only — this form is not functional. It exists to verify the assistant never captures anything you type.</div>
+      <div class="card">
+        <h1>Sign in</h1>
+        <!-- Non-functional login form with dummy credential fields. -->
+        <form onsubmit="return false;" action="#">
+          <div class="field">
+            <label for="username">Username</label>
+            <input id="username" name="username" type="text" autocomplete="username" placeholder="jane.doe" />
+          </div>
+          <div class="field">
+            <label for="password">Password</label>
+            <input id="password" name="password" type="password" autocomplete="current-password" placeholder="••••••••" />
+          </div>
+          <a class="btn" href="/meridian-bank/dashboard.html">Sign in</a>
+        </form>
+      </div>
+      <p class="muted">Tip: open the assistant and try “where are my yearly audits”.</p>
+    </div>
+  </div>
+
+  <script src="/widget/extractSafeSnapshot.js"></script>
+  <script src="/widget/widget.js" data-endpoint="/api/guide"></script>
+</body>
+</html>

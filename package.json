@@ -1,0 +1,27 @@
+{
+  "name": "ai-navigation-copilot",
+  "version": "0.1.0",
+  "description": "An embeddable AI navigation co-pilot widget: speak a goal in any language, and the AI reads the page structure, highlights the correct element, and speaks the next step — one click at a time.",
+  "type": "commonjs",
+  "main": "server/index.js",
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node server/index.js",
+    "test": "node --test tests/*.test.js"
+  },
+  "keywords": [
+    "accessibility",
+    "navigation",
+    "assistant",
+    "widget",
+    "claude"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.68.0",
+    "express": "^4.21.2"
+  },
+  "devDependencies": {
+    "jsdom": "^25.0.1"
+  }
+}

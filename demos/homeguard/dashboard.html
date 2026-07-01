@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>HomeGuard Insurance — Dashboard</title>
+  <link rel="stylesheet" href="/assets/demo.css" />
+</head>
+<body class="layout-cards">
+  <div class="hero">
+    <span class="brand">🛡️ HomeGuard Insurance</span>
+    <p>Manage your policy, claims, and payments in one place.</p>
+  </div>
+  <div class="content">
+    <h1>Your dashboard</h1>
+    <div class="card-grid">
+      <a class="tile" href="/homeguard/documents.html">
+        <h3>Policy Documents</h3>
+        <p>View your policy, declarations, and coverage letters.</p>
+      </a>
+      <a class="tile" href="/homeguard/claims.html">
+        <h3>Claims</h3>
+        <p>File a new claim or track an existing one.</p>
+      </a>
+      <a class="tile" href="/homeguard/payments.html">
+        <h3>Billing &amp; Payments</h3>
+        <p>Make a payment and review your payment history.</p>
+      </a>
+      <a class="tile" href="/homeguard/coverage.html">
+        <h3>Coverage Details</h3>
+        <p>See what your policy covers and your limits.</p>
+      </a>
+    </div>
+    <p class="muted" style="margin-top:20px">Tip: open the assistant and try “find my payment history”.</p>
+  </div>
+
+  <script src="/widget/extractSafeSnapshot.js"></script>
+  <script src="/widget/widget.js" data-endpoint="/api/guide"></script>
+</body>
+</html>

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>WellPortal — Sign in</title>
+  <link rel="stylesheet" href="/assets/demo.css" />
+</head>
+<body class="layout-tabs">
+  <div class="tabhead"><span class="brand">🩺 WellPortal</span></div>
+  <div class="tabbar">
+    <a href="/wellportal/dashboard.html">Dashboard</a>
+    <a href="/wellportal/appointments.html">Appointments</a>
+    <a href="/wellportal/results.html">Lab Reports</a>
+    <a href="/wellportal/billing.html">Billing</a>
+    <a href="/wellportal/login.html" aria-current="page">Sign in</a>
+  </div>
+  <div class="content">
+    <div class="login-wrap">
+      <div class="notice">Demo only — this form does nothing. It verifies the assistant never captures your credentials.</div>
+      <div class="card">
+        <h1>Patient sign in</h1>
+        <form onsubmit="return false;" action="#">
+          <div class="field">
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" placeholder="you@example.com" />
+          </div>
+          <div class="field">
+            <label for="password">Password</label>
+            <input id="password" name="password" type="password" autocomplete="current-password" placeholder="••••••••" />
+          </div>
+          <a class="btn" href="/wellportal/dashboard.html">Sign in</a>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script src="/widget/extractSafeSnapshot.js"></script>
+  <script src="/widget/widget.js" data-endpoint="/api/guide"></script>
+</body>
+</html>

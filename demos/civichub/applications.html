@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CivicHub — My Applications</title>
+  <link rel="stylesheet" href="/assets/demo.css" />
+</head>
+<body class="layout-sidebar">
+  <aside class="sidebar">
+    <span class="brand">🏛️ CivicHub</span>
+    <nav>
+      <a href="/civichub/index.html">Home</a>
+      <a href="/civichub/filing.html">Filing Center</a>
+      <a href="/civichub/records.html">Records Request</a>
+      <a href="/civichub/applications.html">My Applications</a>
+      <a href="/civichub/login.html">Sign in</a>
+    </nav>
+  </aside>
+  <main class="sidebar-main">
+    <div class="content">
+      <h1>My Applications</h1>
+      <p class="muted">Track the status of everything you've submitted.</p>
+      <div class="card">
+        <table>
+          <thead><tr><th>Reference</th><th>Type</th><th>Status</th></tr></thead>
+          <tbody>
+            <tr><td>APP-4471</td><td>Building Permit</td><td>Under review</td></tr>
+            <tr><td>APP-3980</td><td>Birth Certificate</td><td>Approved</td></tr>
+            <tr><td>APP-3122</td><td>Individual Income Tax</td><td>Accepted</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+
+  <script src="/widget/extractSafeSnapshot.js"></script>
+  <script src="/widget/widget.js" data-endpoint="/api/guide"></script>
+</body>
+</html>

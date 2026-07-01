@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Meridian Bank — Dashboard</title>
+  <link rel="stylesheet" href="/assets/demo.css" />
+</head>
+<body class="layout-topnav">
+  <div class="topbar">
+    <span class="brand">🏦 Meridian Bank</span>
+    <nav>
+      <a href="/meridian-bank/dashboard.html">Overview</a>
+      <a href="/meridian-bank/statements.html">Statements</a>
+      <a href="/meridian-bank/transfer.html">Transfer Money</a>
+      <a href="/meridian-bank/settings.html">Settings</a>
+    </nav>
+  </div>
+  <div class="content">
+    <h1>Good afternoon, Jane</h1>
+    <div class="card">
+      <h3>Checking •••• 4021</h3>
+      <p class="muted">Available balance</p>
+      <p style="font-size:28px;margin:4px 0">$4,182.55</p>
+    </div>
+    <div class="card">
+      <h3>Savings •••• 8890</h3>
+      <p class="muted">Available balance</p>
+      <p style="font-size:28px;margin:4px 0">$21,940.10</p>
+    </div>
+    <p class="muted">Use the menu at the top to view statements, move money, or update settings.</p>
+  </div>
+
+  <script src="/widget/extractSafeSnapshot.js"></script>
+  <script src="/widget/widget.js" data-endpoint="/api/guide"></script>
+</body>
+</html>

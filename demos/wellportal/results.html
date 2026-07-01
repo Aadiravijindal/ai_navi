@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>WellPortal — Lab Reports</title>
+  <link rel="stylesheet" href="/assets/demo.css" />
+</head>
+<body class="layout-tabs">
+  <div class="tabhead"><span class="brand">🩺 WellPortal</span></div>
+  <div class="tabbar">
+    <a href="/wellportal/dashboard.html">Dashboard</a>
+    <a href="/wellportal/appointments.html">Appointments</a>
+    <a href="/wellportal/results.html" aria-current="page">Lab Reports</a>
+    <a href="/wellportal/billing.html">Billing</a>
+    <a href="/wellportal/login.html">Sign in</a>
+  </div>
+  <div class="content">
+    <h1>Lab Reports &amp; Test Results</h1>
+    <p class="muted">Your recent test results are shown below.</p>
+    <div class="card">
+      <table>
+        <thead><tr><th>Date</th><th>Test</th><th>Result</th></tr></thead>
+        <tbody>
+          <tr><td>May 28</td><td>Complete Blood Count</td><td>Normal</td></tr>
+          <tr><td>May 28</td><td>Cholesterol Panel</td><td>Review</td></tr>
+          <tr><td>Feb 10</td><td>Vitamin D</td><td>Normal</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <script src="/widget/extractSafeSnapshot.js"></script>
+  <script src="/widget/widget.js" data-endpoint="/api/guide"></script>
+</body>
+</html>

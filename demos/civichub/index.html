@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CivicHub — Government Services</title>
+  <link rel="stylesheet" href="/assets/demo.css" />
+</head>
+<body class="layout-sidebar">
+  <aside class="sidebar">
+    <span class="brand">🏛️ CivicHub</span>
+    <nav>
+      <a href="/civichub/index.html">Home</a>
+      <a href="/civichub/filing.html">Filing Center</a>
+      <a href="/civichub/records.html">Records Request</a>
+      <a href="/civichub/applications.html">My Applications</a>
+      <a href="/civichub/login.html">Sign in</a>
+    </nav>
+  </aside>
+  <main class="sidebar-main">
+    <div class="content">
+      <h1>Welcome to CivicHub</h1>
+      <p class="muted">Your one place for government services. Use the menu on the left to file taxes, request records, or check the status of an application.</p>
+      <div class="card">
+        <h3>Popular services</h3>
+        <p>Tax filing, birth &amp; marriage records, permit applications, and benefit programs.</p>
+      </div>
+      <p class="muted">Tip: open the assistant and try “how do I file my taxes”.</p>
+    </div>
+  </main>
+
+  <script src="/widget/extractSafeSnapshot.js"></script>
+  <script src="/widget/widget.js" data-endpoint="/api/guide"></script>
+</body>
+</html>

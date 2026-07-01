@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>WellPortal — Appointments</title>
+  <link rel="stylesheet" href="/assets/demo.css" />
+</head>
+<body class="layout-tabs">
+  <div class="tabhead"><span class="brand">🩺 WellPortal</span></div>
+  <div class="tabbar">
+    <a href="/wellportal/dashboard.html">Dashboard</a>
+    <a href="/wellportal/appointments.html" aria-current="page">Appointments</a>
+    <a href="/wellportal/results.html">Lab Reports</a>
+    <a href="/wellportal/billing.html">Billing</a>
+    <a href="/wellportal/login.html">Sign in</a>
+  </div>
+  <div class="content">
+    <h1>Appointments</h1>
+    <div class="card">
+      <table>
+        <thead><tr><th>Date</th><th>Provider</th><th>Status</th></tr></thead>
+        <tbody>
+          <tr><td>June 12, 10:30 AM</td><td>Dr. Patel</td><td>Upcoming</td></tr>
+          <tr><td>March 3</td><td>Dr. Lee</td><td>Completed</td></tr>
+        </tbody>
+      </table>
+      <p><button class="btn" type="button">Book new appointment</button></p>
+    </div>
+  </div>
+
+  <script src="/widget/extractSafeSnapshot.js"></script>
+  <script src="/widget/widget.js" data-endpoint="/api/guide"></script>
+</body>
+</html>

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Meridian Bank — Transfer Money</title>
+  <link rel="stylesheet" href="/assets/demo.css" />
+</head>
+<body class="layout-topnav">
+  <div class="topbar">
+    <span class="brand">🏦 Meridian Bank</span>
+    <nav>
+      <a href="/meridian-bank/dashboard.html">Overview</a>
+      <a href="/meridian-bank/statements.html">Statements</a>
+      <a href="/meridian-bank/transfer.html">Transfer Money</a>
+      <a href="/meridian-bank/settings.html">Settings</a>
+    </nav>
+  </div>
+  <div class="content">
+    <h1>Transfer Money</h1>
+    <div class="card">
+      <form onsubmit="return false;" action="#">
+        <div class="field">
+          <label for="from">From account</label>
+          <input id="from" name="from" type="text" value="Checking •••• 4021" />
+        </div>
+        <div class="field">
+          <label for="to">To account</label>
+          <input id="to" name="to" type="text" placeholder="Recipient" />
+        </div>
+        <div class="field">
+          <label for="amount">Amount</label>
+          <input id="amount" name="amount" type="text" placeholder="$0.00" />
+        </div>
+        <button class="btn" type="button">Review transfer</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="/widget/extractSafeSnapshot.js"></script>
+  <script src="/widget/widget.js" data-endpoint="/api/guide"></script>
+</body>
+</html>

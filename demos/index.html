@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AI Navigation Co-Pilot — Demos</title>
+  <link rel="stylesheet" href="/assets/demo.css" />
+</head>
+<body class="layout-cards">
+  <div class="hero">
+    <div class="brand">🧭 AI Navigation Co-Pilot</div>
+    <p>Four demo sites with different layouts. Open the assistant (bottom-right), say or type a goal in any language, and let it guide you click by click.</p>
+  </div>
+  <div class="content">
+    <h1>Try a demo</h1>
+    <p class="muted">Suggested goals are listed on each site. The assistant highlights the next element and speaks the instruction — you always do the clicking.</p>
+    <div class="card-grid">
+      <a class="tile" href="/meridian-bank/login.html">
+        <h3>Meridian Bank</h3>
+        <p>Top-nav layout. Try: “where are my yearly audits”.</p>
+      </a>
+      <a class="tile" href="/civichub/index.html">
+        <h3>CivicHub</h3>
+        <p>Sidebar layout. Try: “how do I file my taxes”.</p>
+      </a>
+      <a class="tile" href="/wellportal/dashboard.html">
+        <h3>WellPortal</h3>
+        <p>Tabbed layout. Try: “show me my test results”.</p>
+      </a>
+      <a class="tile" href="/homeguard/dashboard.html">
+        <h3>HomeGuard Insurance</h3>
+        <p>Card layout. Try: “find my payment history”.</p>
+      </a>
+    </div>
+    <div class="card" style="margin-top:24px">
+      <h3>How it works</h3>
+      <p class="muted">The widget reads only the page's structure and visible labels (never form values, cookies, or storage), sends them to the backend, and Claude decides the single next element to click. Add <code>?debug=1</code> to any URL to see the step-by-step reasoning.</p>
+    </div>
+  </div>
+
+  <script src="/widget/extractSafeSnapshot.js"></script>
+  <script src="/widget/widget.js" data-endpoint="/api/guide"></script>
+</body>
+</html>

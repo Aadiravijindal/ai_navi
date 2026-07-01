@@ -1,0 +1,170 @@
+/* Shared styling for the four demo sites. Layout variants are selected by a
+   class on <body>: .layout-topnav | .layout-sidebar | .layout-tabs | .layout-cards */
+
+:root {
+  --accent: #2563eb;
+  --accent-dark: #1e40af;
+  --bg: #f3f4f6;
+  --card: #ffffff;
+  --text: #111827;
+  --muted: #6b7280;
+  --border: #e5e7eb;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.5;
+}
+
+a { color: var(--accent); }
+
+.brand { font-weight: 700; font-size: 20px; }
+
+/* ---- Top nav layout ---- */
+.layout-topnav .topbar {
+  background: var(--accent);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 14px 24px;
+}
+.layout-topnav .topbar .brand { color: #fff; }
+.layout-topnav .topbar nav { display: flex; gap: 18px; margin-left: auto; }
+.layout-topnav .topbar nav a {
+  color: #fff;
+  text-decoration: none;
+  padding: 6px 10px;
+  border-radius: 8px;
+  font-size: 15px;
+}
+.layout-topnav .topbar nav a:hover { background: rgba(255, 255, 255, 0.15); }
+
+/* ---- Sidebar layout ---- */
+.layout-sidebar { display: flex; min-height: 100vh; }
+.layout-sidebar .sidebar {
+  width: 230px;
+  background: var(--accent-dark);
+  color: #fff;
+  padding: 20px 14px;
+  flex-shrink: 0;
+}
+.layout-sidebar .sidebar .brand { color: #fff; margin-bottom: 20px; display: block; }
+.layout-sidebar .sidebar nav { display: flex; flex-direction: column; gap: 6px; }
+.layout-sidebar .sidebar nav a {
+  color: #fff;
+  text-decoration: none;
+  padding: 10px 12px;
+  border-radius: 8px;
+  font-size: 15px;
+}
+.layout-sidebar .sidebar nav a:hover { background: rgba(255, 255, 255, 0.15); }
+.layout-sidebar .sidebar-main { flex: 1; }
+
+/* ---- Tabs layout ---- */
+.layout-tabs .tabbar {
+  background: var(--card);
+  border-bottom: 2px solid var(--border);
+  display: flex;
+  gap: 4px;
+  padding: 0 24px;
+}
+.layout-tabs .tabbar a {
+  text-decoration: none;
+  color: var(--muted);
+  padding: 16px 18px;
+  font-weight: 600;
+  border-bottom: 3px solid transparent;
+}
+.layout-tabs .tabbar a:hover { color: var(--accent); }
+.layout-tabs .tabbar a[aria-current="page"] {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+}
+.layout-tabs .tabhead {
+  background: var(--accent);
+  color: #fff;
+  padding: 18px 24px;
+}
+.layout-tabs .tabhead .brand { color: #fff; }
+
+/* ---- Cards layout ---- */
+.layout-cards .hero {
+  background: linear-gradient(135deg, var(--accent), var(--accent-dark));
+  color: #fff;
+  padding: 22px 24px;
+}
+.layout-cards .hero .brand { color: #fff; }
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 16px;
+  margin-top: 16px;
+}
+.tile {
+  display: block;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 18px;
+  text-decoration: none;
+  color: var(--text);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+}
+.tile:hover { border-color: var(--accent); box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08); }
+.tile h3 { margin: 0 0 6px; color: var(--accent); }
+.tile p { margin: 0; color: var(--muted); font-size: 14px; }
+
+/* ---- Shared content ---- */
+.content { max-width: 900px; margin: 0 auto; padding: 28px 24px; }
+h1 { margin-top: 0; }
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 20px;
+  margin-bottom: 16px;
+}
+.muted { color: var(--muted); }
+table { width: 100%; border-collapse: collapse; }
+th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--border); }
+th { color: var(--muted); font-size: 13px; text-transform: uppercase; letter-spacing: .04em; }
+
+.btn {
+  display: inline-block;
+  background: var(--accent);
+  color: #fff;
+  text-decoration: none;
+  padding: 10px 16px;
+  border-radius: 10px;
+  border: none;
+  font-size: 15px;
+  cursor: pointer;
+}
+.btn.secondary { background: #fff; color: var(--accent); border: 1px solid var(--accent); }
+
+/* ---- Login form ---- */
+.login-wrap { max-width: 380px; margin: 60px auto; }
+.field { margin-bottom: 14px; }
+.field label { display: block; font-size: 14px; margin-bottom: 6px; color: var(--muted); }
+.field input {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  font-size: 15px;
+}
+.notice {
+  background: #fff7ed;
+  border: 1px solid #fed7aa;
+  color: #9a3412;
+  padding: 10px 12px;
+  border-radius: 10px;
+  font-size: 13px;
+  margin-bottom: 16px;
+}

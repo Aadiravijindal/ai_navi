@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Meridian Bank — Monthly Statements</title>
+  <link rel="stylesheet" href="/assets/demo.css" />
+</head>
+<body class="layout-topnav">
+  <div class="topbar">
+    <span class="brand">🏦 Meridian Bank</span>
+    <nav>
+      <a href="/meridian-bank/dashboard.html">Overview</a>
+      <a href="/meridian-bank/statements.html">Statements</a>
+      <a href="/meridian-bank/transfer.html">Transfer Money</a>
+      <a href="/meridian-bank/settings.html">Settings</a>
+    </nav>
+  </div>
+  <div class="content">
+    <h1>Monthly Statements</h1>
+    <div class="card">
+      <table>
+        <thead><tr><th>Period</th><th>Document</th></tr></thead>
+        <tbody>
+          <tr><td>May 2025</td><td>Statement — May 2025</td></tr>
+          <tr><td>April 2025</td><td>Statement — April 2025</td></tr>
+          <tr><td>March 2025</td><td>Statement — March 2025</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p><a href="/meridian-bank/statements.html">← Back to Statements</a></p>
+  </div>
+
+  <script src="/widget/extractSafeSnapshot.js"></script>
+  <script src="/widget/widget.js" data-endpoint="/api/guide"></script>
+</body>
+</html>

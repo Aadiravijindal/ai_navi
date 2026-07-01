@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CivicHub — Sign in</title>
+  <link rel="stylesheet" href="/assets/demo.css" />
+</head>
+<body class="layout-sidebar">
+  <aside class="sidebar">
+    <span class="brand">🏛️ CivicHub</span>
+    <nav>
+      <a href="/civichub/index.html">Home</a>
+      <a href="/civichub/filing.html">Filing Center</a>
+      <a href="/civichub/records.html">Records Request</a>
+      <a href="/civichub/applications.html">My Applications</a>
+      <a href="/civichub/login.html">Sign in</a>
+    </nav>
+  </aside>
+  <main class="sidebar-main">
+    <div class="content">
+      <div class="login-wrap">
+        <div class="notice">Demo only — this form does nothing. It verifies the assistant never captures your credentials.</div>
+        <div class="card">
+          <h1>Sign in to CivicHub</h1>
+          <form onsubmit="return false;" action="#">
+            <div class="field">
+              <label for="ssn">Taxpayer ID / SSN</label>
+              <input id="ssn" name="ssn" type="text" placeholder="___-__-____" />
+            </div>
+            <div class="field">
+              <label for="password">Password</label>
+              <input id="password" name="password" type="password" autocomplete="current-password" placeholder="••••••••" />
+            </div>
+            <a class="btn" href="/civichub/index.html">Sign in</a>
+          </form>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="/widget/extractSafeSnapshot.js"></script>
+  <script src="/widget/widget.js" data-endpoint="/api/guide"></script>
+</body>
+</html>
