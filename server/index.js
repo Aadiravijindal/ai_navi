@@ -88,16 +88,15 @@ app.post('/api/guide', async (req, res) => {
       model: MODEL,
       max_tokens: 1024,
       system: SYSTEM_PROMPT,
-      output_config: {
-        format: { type: 'json_schema', schema: RESPONSE_SCHEMA }
-      },
       messages
     });
 
-    // With output_config.format the first text block is guaranteed valid JSON.
+    // The model is instructed to return a single JSON object. Parse it robustly
+    // (strip any stray prose or code fences) so we don't depend on the SDK's
+    // structured-outputs support, which varies by version.
     const textBlock = response.content.find((b) => b.type === 'text');
     if (!textBlock) throw new Error('No text block in model response');
-    const decision = JSON.parse(textBlock.text);
+    const decision = parseDecision(textBlock.text);
 
     // Defensive normalization so the client always gets the documented shape.
     const result = {
@@ -121,6 +120,15 @@ app.post('/api/guide', async (req, res) => {
     return res.json(result);
   } catch (err) {
     logStep({ site, step, outcome: 'error' });
+    // Print the REAL error to the server console so it can be diagnosed. This
+    // is the widget error text you see in the browser.
+    console.error('[guide] error detail:', {
+      status: err && err.status,
+      name: err && err.name,
+      message: err && err.message,
+      type: err && err.error && err.error.type,
+      apiMessage: err && err.error && err.error.error && err.error.error.message
+    });
     const status = err && err.status ? err.status : 500;
     // Do not echo request content back in errors.
     return res.status(status >= 400 && status < 600 ? status : 500).json({
@@ -129,6 +137,32 @@ app.post('/api/guide', async (req, res) => {
     });
   }
 });
+
+// Parse a decision object out of the model's text, tolerating stray prose,
+// markdown, or code fences around the JSON.
+function parseDecision(text) {
+  if (!text) throw new Error('empty model response');
+  const trimmed = text.trim();
+  try {
+    return JSON.parse(trimmed);
+  } catch (e) {
+    /* fall through */
+  }
+  const fenced = trimmed.match(/```(?:json)?\s*([\s\S]*?)```/i);
+  if (fenced) {
+    try {
+      return JSON.parse(fenced[1].trim());
+    } catch (e) {
+      /* fall through */
+    }
+  }
+  const start = trimmed.indexOf('{');
+  const end = trimmed.lastIndexOf('}');
+  if (start !== -1 && end !== -1 && end > start) {
+    return JSON.parse(trimmed.slice(start, end + 1));
+  }
+  throw new Error('could not parse JSON from model response: ' + trimmed.slice(0, 200));
+}
 
 app.get('/api/health', (_req, res) => {
   res.json({ ok: true, model: MODEL, hasKey: Boolean(process.env.ANTHROPIC_API_KEY) });
